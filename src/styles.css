@@ -1,21 +1,27 @@
 /* You can add global styles to this file, and also import other style files */
+/* ================= GLOBAL ================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
 body {
   margin: 0;
-  font-family: 'Inter', sans-serif;
-  background-color: #141433; /* single deep AI tone */
+  font-family: 'Space Grotesk', sans-serif;
+  background: #070b18;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 245, 160, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 180, 245, 0.06) 0%, transparent 60%);
   color: white;
+  min-height: 100vh;
 }
 
 .landing {
   text-align: center;
 }
 
-
-
+/* ================= HERO ================= */
 
 .hero {
-  padding: 80px 20px 60px 20px;  /* less top space */
-  text-align: center;
+  padding: 100px 20px 60px 20px;
   max-width: 1000px;
   margin: 0 auto;
 }
@@ -23,52 +29,67 @@ body {
 .hero-image {
   display: flex;
   justify-content: center;
-  margin-bottom: 30px;
+  margin-bottom: 35px;
 }
 
 .hero-image img {
-  width: 100%;
-  max-width: 120px;   /* Reduced size */
-  height: auto;
-  border-radius: 20px;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  width: 120px;
+  border-radius: 25px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
   transition: 0.4s ease;
 }
 
 .hero-image img:hover {
-  transform: translateY(-5px) scale(1.02);
+  transform: translateY(-6px) scale(1.05);
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(0, 245, 160, 0.7);
+  margin-bottom: 16px;
 }
 
 .hero-text h1 {
-  font-size: 48px;
-  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  font-size: 60px;
+  font-weight: 800;
   margin-bottom: 15px;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #ffffff 30%, #00f5a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .hero-subtitle {
-  font-size: 20px;
+  font-size: 18px;
   color: #00f5a0;
   margin-bottom: 20px;
   font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .hero-description {
   font-size: 16px;
-  line-height: 1.8;
-  color: rgba(255,255,255,0.85);
-  max-width: 700px;
-  margin: 0 auto 30px auto;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 680px;
+  margin: 0 auto 35px auto;
 }
 
 .explore-hint {
-  margin-top: 30px;
-  font-size: 20px;
-  color: rgba(255,255,255,0.75);
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.4);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
   transition: 0.3s ease;
+  letter-spacing: 0.5px;
 }
 
 .explore-hint:hover {
@@ -81,101 +102,693 @@ body {
   color: #00f5a0;
 }
 
-/* subtle bounce animation */
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(6px); }
 }
 
-.features {
-  display: flex;
-  justify-content: center;
-  gap: 100px;
-  /* padding: 80px 20px; */
-  flex-wrap: wrap;
+/* ================= WHY VITORBIS SECTION ================= */
+
+.why-section {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 24px;
 }
 
-.feature-card {
-  position: relative;
-  width: 280px;
-  padding: 35px 30px;
-  border-radius: 20px;
+.why-header {
+  margin-bottom: 48px;
+}
 
-  /* Glass effect */
-  background: rgba(255, 255, 255, 0.06);
+.section-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(0, 245, 160, 0.6);
+  margin-bottom: 14px;
+}
+
+.why-header h2,
+.pipeline-intro h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  color: #fff;
+}
+
+.why-subtitle {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.why-card {
+  padding: 28px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.why-card:hover {
+  background: rgba(0, 245, 160, 0.05);
+  border-color: rgba(0, 245, 160, 0.2);
+  transform: translateY(-4px);
+}
+
+.why-icon {
+  font-size: 26px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.why-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.why-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+/* ================= PIPELINE INTRO ================= */
+
+.pipeline-intro {
+  max-width: 620px;
+  margin: 0 auto 50px;
+  padding: 0 24px;
+}
+
+.pipeline-intro p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+/* ================= ENGINE STATUS PROGRESS BAR ================= */
+
+.engine-progress {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.engine-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  transition: all 0.4s ease;
+}
+
+.engine-item.done {
+  background: rgba(0, 245, 160, 0.12);
+  border-color: rgba(0, 245, 160, 0.5);
+  color: #00f5a0;
+}
+
+.engine-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+}
+
+.engine-item.done .engine-dot {
+  background: #00f5a0;
+  box-shadow: 0 0 8px rgba(0, 245, 160, 0.8);
+}
+
+.engine-connector {
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ================= PIPELINE SECTION ================= */
+
+.pipeline-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  position: relative;
+}
+
+/* ================= TIER LABELS ================= */
+
+.tier-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.tier-badge {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+.tier-1 {
+  background: rgba(0, 245, 160, 0.15);
+  color: #00f5a0;
+  border: 1px solid rgba(0, 245, 160, 0.3);
+}
+
+.tier-2 {
+  background: rgba(0, 180, 245, 0.15);
+  color: #00b4f5;
+  border: 1px solid rgba(0, 180, 245, 0.3);
+}
+
+.tier-3 {
+  background: rgba(180, 100, 255, 0.15);
+  color: #b464ff;
+  border: 1px solid rgba(180, 100, 255, 0.3);
+}
+
+.tier-title {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+}
+
+/* ================= TIER ROWS ================= */
+
+.tier-row {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.tier-row-3 {
+  grid-template-columns: repeat(3, 1fr);
+  display: grid;
+}
+
+.tier-row-1 {
+  display: flex;
+  justify-content: center;
+}
+
+.tier-row-1 .pipeline-card {
+  width: 100%;
+  max-width: 680px;
+}
+
+/* ================= PIPELINE CARD ================= */
+
+.pipeline-card {
+  position: relative;
+  padding: 32px;
+  border-radius: 20px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-
-  /* Soft border glow */
-  border: 1px solid rgba(255, 255, 255, 0.15);
-
-  /* Subtle shadow */
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-
-  transition: all 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  transition: all 0.35s ease;
   cursor: pointer;
   overflow: hidden;
 }
 
-/* Light reflection effect */
-.feature-card::before {
-  content: "";
+.pipeline-card::after {
+  content: '';
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    120deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.15),
-    transparent 70%
-  );
-  transform: rotate(25deg);
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 245, 160, 0.04) 0%, transparent 60%);
   opacity: 0;
-  transition: 0.6s;
+  transition: opacity 0.35s ease;
+  border-radius: 20px;
 }
 
-.feature-card:hover::before {
+.pipeline-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 245, 160, 0.35);
+  box-shadow: 0 12px 40px rgba(0, 245, 160, 0.15), 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.pipeline-card:hover::after {
   opacity: 1;
-  left: 100%;
-  transition: 0.6s;
 }
 
-/* Hover lift + glow */
-.feature-card:hover {
-  transform: translateY(-10px) scale(1.02);
-  border: 1px solid rgba(0, 245, 160, 0.4);
-  box-shadow:
-    0 15px 40px rgba(0, 245, 160, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+.pipeline-card.completed {
+  border-color: rgba(0, 245, 160, 0.5);
+  background: rgba(0, 245, 160, 0.06);
+  box-shadow: 0 0 30px rgba(0, 245, 160, 0.12);
 }
 
-.feature-card h3 {
-  margin-bottom: 15px;
-  font-size: 20px;
+.pipeline-card.locked {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
-.feature-card p {
-  opacity: 0.75;
+.pipeline-card.locked:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ================= CARD HEADER ================= */
+
+.pipeline-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.pipeline-icon {
+  font-size: 26px;
+}
+
+.pipeline-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dep-tag {
+  background: rgba(0, 180, 245, 0.1);
+  color: #00b4f5;
+  border-color: rgba(0, 180, 245, 0.25);
+}
+
+.exec-tag {
+  background: rgba(180, 100, 255, 0.12);
+  color: #b464ff;
+  border-color: rgba(180, 100, 255, 0.3);
+}
+
+/* ================= CARD CONTENT ================= */
+
+.pipeline-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  color: #fff;
+}
+
+.card-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 18px 0;
+}
+
+.card-status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #00f5a0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #000;
+  font-size: 12px;
+  box-shadow: 0 0 14px rgba(0, 245, 160, 0.7);
+  z-index: 2;
+}
+
+/* ================= INPUT CHIPS ================= */
+
+.card-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.input-chip {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ================= DEPENDENCY CHIPS ================= */
+
+.dep-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.dep-chip {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.dep-chip.chip-done {
+  background: rgba(0, 245, 160, 0.1);
+  border-color: rgba(0, 245, 160, 0.4);
+  color: #00f5a0;
+}
+
+/* ================= CARD FOOTER ACTION ================= */
+
+.card-footer-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: color 0.3s ease;
+}
+
+.pipeline-card:hover .card-footer-action {
+  color: #00f5a0;
+}
+
+.action-arrow {
   font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.pipeline-card:hover .action-arrow {
+  transform: translateX(4px);
+}
+
+/* ================= LOCK OVERLAY ================= */
+
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: rgba(7, 11, 24, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 5;
+}
+
+.lock-icon {
+  font-size: 28px;
+  opacity: 0.6;
+}
+
+.lock-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+  padding: 0 20px;
   line-height: 1.5;
 }
 
+/* ================= TIER 2 CARD ================= */
 
+.tier2-card {
+  border-color: rgba(0, 180, 245, 0.2);
+}
+
+.tier2-card:hover {
+  border-color: rgba(0, 180, 245, 0.45);
+  box-shadow: 0 12px 40px rgba(0, 180, 245, 0.12), 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.tier2-card::after {
+  background: linear-gradient(135deg, rgba(0, 180, 245, 0.04) 0%, transparent 60%);
+}
+
+/* ================= EXECUTIVE CARD ================= */
+
+.executive-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 44px 48px;
+  background: linear-gradient(135deg,
+    rgba(180, 100, 255, 0.07) 0%,
+    rgba(0, 245, 160, 0.05) 100%);
+  border-color: rgba(180, 100, 255, 0.3);
+}
+
+.executive-card:hover {
+  border-color: rgba(180, 100, 255, 0.55);
+  box-shadow: 0 16px 50px rgba(180, 100, 255, 0.15), 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.executive-card::after {
+  background: linear-gradient(135deg, rgba(180, 100, 255, 0.05) 0%, transparent 60%);
+}
+
+.executive-inner {
+  flex: 1;
+}
+
+.exec-chips {
+  margin-top: 16px;
+}
+
+.executive-score-preview {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-ring {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 2px solid rgba(180, 100, 255, 0.3);
+  background: rgba(180, 100, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(180, 100, 255, 0.15), inset 0 0 20px rgba(180, 100, 255, 0.05);
+}
+
+.score-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(180, 100, 255, 0.7);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+.score-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.25);
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.exec-icon {
+  font-size: 30px;
+}
+
+/* ================= PIPELINE CONNECTORS ================= */
+
+.pipeline-connector-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16px 0 16px;
+  gap: 0;
+}
+
+.connector-lines {
+  display: flex;
+  justify-content: space-between;
+  width: 66%;
+  position: relative;
+}
+
+.connector-lines.single {
+  width: 2px;
+  justify-content: center;
+}
+
+.connector-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, rgba(0, 245, 160, 0.3), rgba(0, 245, 160, 0.1));
+}
+
+.connector-lines.single .center-line {
+  background: linear-gradient(to bottom, rgba(0, 180, 245, 0.4), rgba(180, 100, 255, 0.4));
+  height: 28px;
+}
+
+.connector-merge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.merge-bar {
+  width: 66%;
+  height: 1px;
+  background: linear-gradient(to right,
+    transparent,
+    rgba(0, 245, 160, 0.2),
+    rgba(0, 245, 160, 0.4),
+    rgba(0, 245, 160, 0.2),
+    transparent);
+}
+
+.slim-bar {
+  width: 60px;
+  background: linear-gradient(to right, transparent, rgba(0, 180, 245, 0.4), transparent);
+}
+
+.merge-arrow {
+  font-size: 16px;
+  color: rgba(0, 245, 160, 0.5);
+  line-height: 1;
+  margin-top: 4px;
+}
+
+.pipeline-connector-group.slim .merge-arrow {
+  color: rgba(180, 100, 255, 0.5);
+}
+
+.connector-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.5px;
+  margin: 8px 0 0;
+}
+
+/* ================= PREMIUM ================= */
+
+.feature-card.premium {
+  background: linear-gradient(135deg,
+    rgba(0, 245, 160, 0.08),
+    rgba(92, 61, 153, 0.08));
+  border: 1px solid rgba(0, 245, 160, 0.25);
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  padding: 60px 20px;
+  opacity: 0.35;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .tier-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text h1 {
+    font-size: 42px;
+  }
+
+  .executive-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .executive-inner {
+    width: 100%;
+  }
+
+  .dep-chips, .card-inputs {
+    justify-content: center;
+  }
+
+  .connector-lines {
+    width: 80%;
+  }
+
+  .merge-bar {
+    width: 80%;
+  }
+
+  .tier-row-1 .pipeline-card {
+    max-width: 100%;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= SHARED UTILS ================= */
 
 .demo {
   padding: 80px 20px;
 }
-
-footer {
-  padding: 40px;
-  opacity: 0.6;
-  font-size: 14px;
-}
-
 
 .glass-card {
   background: rgba(255, 255, 255, 0.08);
@@ -206,6 +819,22 @@ footer {
 
 .ai-button:hover {
   transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 255, 110, 0.4);
+}
+
+.secondary-button {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  transition: 0.3s ease;
+}
+
+.secondary-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(209, 221, 225, 0.4);
 }
 
 .result {
@@ -221,32 +850,16 @@ footer {
   margin: 20px auto;
   font-weight: bold;
   text-align: center;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
 }
 
-.red {
-  background: linear-gradient(45deg, #ff416c, #ff4b2b);
-}
+.red { background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+.orange { background: linear-gradient(45deg, #f7971e, #ffd200); }
+.green { background: linear-gradient(45deg, #00f260, #0575e6); }
 
-.orange {
-  background: linear-gradient(45deg, #f7971e, #ffd200);
-}
-
-.green {
-  background: linear-gradient(45deg, #00f260, #0575e6);
-}
-
-.severity-high {
-  color: #ff4b2b;
-}
-
-.severity-moderate {
-  color: #ffd200;
-}
-
-.severity-low {
-  color: #00f260;
-}
+.severity-high { color: #ff4b2b; }
+.severity-moderate { color: #ffd200; }
+.severity-low { color: #00f260; }
 
 .summary {
   opacity: 0.85;
@@ -264,12 +877,4 @@ footer {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.secondary-button {
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.3);
-  color: white;
-  padding: 10px 20px;
-  border-radius: 25px;
 }

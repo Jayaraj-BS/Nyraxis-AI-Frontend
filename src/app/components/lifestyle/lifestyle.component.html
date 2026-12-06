@@ -1,84 +1,218 @@
-<div class="glass-card lifestyle">
+<div class="lifestyle-wrapper">
 
-  <h2>AI Lifestyle Risk Analyzer</h2>
+  <!-- ================= FORM SECTION ================= -->
+  <div class="lifestyle-form-card">
 
-  <div class="form-grid">
-    <input type="number" placeholder="Age" [(ngModel)]="form.age">
-    <input type="number" placeholder="Sleep Hours" [(ngModel)]="form.sleep">
-    <input type="number" placeholder="Daily Steps" [(ngModel)]="form.steps">
-    <input type="number" placeholder="Water Intake (Liters)" [(ngModel)]="form.water">
-    <input type="number" placeholder="Junk Food (per week)" [(ngModel)]="form.junk">
-    <input type="number" placeholder="Stress Level (1-10)" [(ngModel)]="form.stress">
-    <input type="number" placeholder="Exercise Days per Week" [(ngModel)]="form.exercise">
+    <div class="form-header">
+      <div class="form-header-icon">🧠</div>
+      <div>
+        <div class="form-eyebrow">Tier 1 · Independent Engine</div>
+        <h2>AI Lifestyle Risk Analyzer</h2>
+        <p class="form-subtitle">Enter your daily lifestyle metrics below. Our AI engine will score your behavioral risk profile and generate a detailed health projection.</p>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-grid">
+
+      <div class="input-group">
+        <label>Age</label>
+        <input type="number" placeholder="e.g. 28" [(ngModel)]="form.age">
+      </div>
+
+      <div class="input-group">
+        <label>Sleep Hours</label>
+        <input type="number" placeholder="e.g. 7" [(ngModel)]="form.sleep">
+      </div>
+
+      <div class="input-group">
+        <label>Daily Steps</label>
+        <input type="number" placeholder="e.g. 8000" [(ngModel)]="form.steps">
+      </div>
+
+      <div class="input-group">
+        <label>Water Intake (Liters)</label>
+        <input type="number" placeholder="e.g. 2.5" [(ngModel)]="form.water">
+      </div>
+
+      <div class="input-group">
+        <label>Junk Food (times/week)</label>
+        <input type="number" placeholder="e.g. 3" [(ngModel)]="form.junk">
+      </div>
+
+      <div class="input-group">
+        <label>Stress Level (1–10)</label>
+        <input type="number" placeholder="e.g. 6" [(ngModel)]="form.stress">
+      </div>
+
+      <div class="input-group full-width">
+        <label>Exercise Days per Week</label>
+        <input type="number" placeholder="e.g. 4" [(ngModel)]="form.exercise">
+      </div>
+
+    </div>
+
+    <div class="button-row">
+      <button class="ai-button" (click)="analyze()" [disabled]="loading">
+        <span class="btn-icon">{{ loading ? '⏳' : '⚡' }}</span>
+        {{ loading ? 'Analyzing with AI...' : 'Analyze Now' }}
+      </button>
+      <button class="secondary-button" (click)="gotoHome()">
+        ← Back to Home
+      </button>
+    </div>
+
+    <app-loader *ngIf="loading"></app-loader>
+
   </div>
 
-  <button class="ai-button me-3" style="margin-right: 15px;" (click)="analyze()" [disabled]="loading">
-    {{ loading ? 'Analyzing with AI...' : 'Analyze Now' }}
-  </button>
-
-  <button class="secondary-button" (click)="gotoHome()">
-    Back to Home
-  </button>
-
-  <app-loader *ngIf="loading"></app-loader>
-  <!-- <app-loader></app-loader> -->
-
-
-  <!-- RESULT DISPLAY  -->
+  <!-- ================= RESULT SECTION ================= -->
   <div *ngIf="result && !loading" class="result-card fade-in">
 
+    <!-- Header -->
+    <div class="result-header">
+      <div class="ai-badge">
+        <span>✦</span> AI Predictive Intelligence Engine
+      </div>
+      <h2 class="result-title">Your Lifestyle Risk Report</h2>
+    </div>
+
+    <!-- Score + Risk Level -->
     <div class="score-wrapper">
-      <div class="score-circle" [ngClass]="result.riskColor">
-        {{ result.riskScore }}
+
+      <div class="premium-score-ring">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="gradientStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f5a0" />
+              <stop offset="100%" stop-color="#00c9ff" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="80" class="ring-bg"></circle>
+          <circle cx="100" cy="100" r="80" class="ring-progress"
+            [attr.stroke-dasharray]="animatedRisk * 5 + ', 1000'">
+          </circle>
+        </svg>
+        <div class="ring-center">
+          <div class="score">{{ animatedRisk }}</div>
+          <div class="label">AI Risk Index</div>
+        </div>
       </div>
 
       <h3 class="risk-label" [ngClass]="'severity-' + result.riskLevel.toLowerCase()">
         {{ result.riskLevel }} Risk
       </h3>
+
+      <p class="summary">{{ result.summary }}</p>
+
     </div>
 
-    <p class="summary">{{ result.summary }}</p>
+    <!-- Projection Cards -->
+    <div class="future-grid">
 
-    <!-- Key Risks -->
-    <div class="section">
-      <h4><span class="section-icon">⚠️</span> Key Risks</h4>
-      <ul>
-        <li *ngFor="let risk of result.keyRisks">
-          <span class="bullet-icon">•</span>
-          {{ risk }}
-        </li>
-      </ul>
+      <div class="future-card projection">
+        <div class="future-card-icon">📈</div>
+        <h4>6 Month Projection</h4>
+        <div class="future-score">
+          {{ result.sixMonthProjection.projectedRiskScore }}
+        </div>
+        <p>If habits remain unchanged, risk trajectory may worsen.</p>
+      </div>
+
+      <div class="future-card optimized">
+        <div class="future-card-icon">✨</div>
+        <h4>Optimized Scenario</h4>
+        <div class="future-score green">
+          {{ result.habitImpactSimulation.optimizedRiskScore }}
+        </div>
+        <p>Smart habit optimization can reduce risk by
+          <strong>{{ getDeltaImpact() }}</strong> points.
+        </p>
+      </div>
+
     </div>
 
-    <!-- Suggestions -->
-    <div class="section">
-      <h4><span class="section-icon">💡</span> Suggestions</h4>
-      <ul>
-        <li *ngFor="let s of result.suggestions">
-          <span class="bullet-icon">✓</span>
-          {{ s }}
-        </li>
-      </ul>
+    <!-- Trajectory Chart -->
+    <div class="trajectory">
+      <h4>6-Month Risk Trajectory</h4>
+      <svg viewBox="0 0 300 200">
+        <polyline [attr.points]="getTrajectoryPoints()" fill="none" stroke="#00f5a0" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round">
+        </polyline>
+      </svg>
     </div>
 
-    <!-- Prevention Advice -->
-    <div class="section">
-      <h4><span class="section-icon">🛡️</span> Prevention Advice</h4>
-      <ul>
-        <li *ngFor="let s of result.preventiveAdvice">
-          <span class="bullet-icon">✔</span>
-          {{ s }}
-        </li>
-      </ul>
+    <!-- Result Sections -->
+    <div class="sections-grid">
+
+      <div class="section">
+        <h4><span class="section-icon">⚠️</span> Key Risks</h4>
+        <ul>
+          <li *ngFor="let risk of result.riskDrivers">
+            <span class="bullet-dot"></span>
+            {{ risk }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h4><span class="section-icon">🧠</span> Health Implications</h4>
+        <ul>
+          <li *ngFor="let h of result.healthImplications">
+            <span class="bullet-dot"></span>
+            {{ h }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h4><span class="section-icon">💡</span> Recommended Actions</h4>
+        <ul>
+          <li *ngFor="let s of result.recommendedActions">
+            <span class="bullet-dot"></span>
+            {{ s }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h4><span class="section-icon">🛡️</span> Preventive Strategy</h4>
+        <ul>
+          <li *ngFor="let p of result.preventiveStrategy">
+            <span class="bullet-dot"></span>
+            {{ p }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="section full-width-section">
+        <h4><span class="section-icon">🚀</span> Behavior Optimization</h4>
+        <ul>
+          <li *ngFor="let b of result.behaviorOptimization">
+            <span class="bullet-dot"></span>
+            {{ b }}
+          </li>
+        </ul>
+      </div>
+
     </div>
 
+    <!-- Disclaimer -->
     <div class="disclaimer">
-      ⚕️ {{ result.disclaimer }}
+      <span class="disclaimer-icon">⚕️</span>
+      {{ result.disclaimer }}
     </div>
 
-    <button class="pdf-button" (click)="exportLifestylePDF()">
-      Download Report (PDF)
-    </button>
+    <!-- Action Buttons -->
+    <div class="result-actions">
+      <button class="pdf-button" (click)="exportLifestylePDF()">
+        <span>⬇</span> Download Report (PDF)
+      </button>
+      <button class="reset-button" (click)="resetAnalysis()">
+        <span>↺</span> Reset Analysis
+      </button>
+    </div>
 
   </div>
 

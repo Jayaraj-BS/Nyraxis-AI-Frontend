@@ -1,0 +1,195 @@
+<div class="trajectory-wrapper">
+
+  <!-- ================= EXPLAIN CARD ================= -->
+  <div class="trajectory-form-card">
+
+    <div class="form-header">
+      <div class="form-header-icon">📈</div>
+      <div>
+        <div class="form-eyebrow">Tier 2 · Requires Lifestyle & Metabolic</div>
+        <h2>Risk Trajectory Simulator</h2>
+        <p class="form-subtitle">
+          The Trajectory Engine synthesises insights from your completed Lifestyle Risk and
+          Metabolic Analysis reports — combining behavioral risk, metabolic profile, and
+          performance metrics into a unified long-term health projection model.
+        </p>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <!-- How it works -->
+    <div class="how-it-works">
+      <p class="how-label">What this engine does</p>
+      <div class="how-grid">
+        <div class="how-item">
+          <span class="how-check">✔</span>
+          <span>Aggregates lifestyle behavioral risk</span>
+        </div>
+        <div class="how-item">
+          <span class="how-check">✔</span>
+          <span>Integrates metabolic performance indicators</span>
+        </div>
+        <div class="how-item">
+          <span class="how-check">✔</span>
+          <span>Detects cross-system health strain</span>
+        </div>
+        <div class="how-item">
+          <span class="how-check">✔</span>
+          <span>Generates long-term health trajectory projections</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <!-- Engine Status -->
+    <div class="status-section">
+      <p class="how-label">Engine Prerequisites</p>
+      <div class="status-grid">
+
+        <div class="status-item" [class.active]="combined.lifestyle" [class.inactive]="!combined.lifestyle">
+          <div class="status-icon">{{ combined.lifestyle ? '✓' : '○' }}</div>
+          <div class="status-text">
+            <span class="status-name">Lifestyle Analysis</span>
+            <span class="status-value">{{ combined.lifestyle ? 'Completed' : 'Not Completed' }}</span>
+          </div>
+        </div>
+
+        <div class="status-item" [class.active]="combined.metabolic" [class.inactive]="!combined.metabolic">
+          <div class="status-icon">{{ combined.metabolic ? '✓' : '○' }}</div>
+          <div class="status-text">
+            <span class="status-name">Metabolic Analysis</span>
+            <span class="status-value">{{ combined.metabolic ? 'Completed' : 'Not Completed' }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button class="ai-button" [disabled]="!isReady || loading" (click)="generateTrajectory()">
+        <span>{{ loading ? '⏳' : '📈' }}</span>
+        {{ loading ? 'Generating Executive Projection...' : 'Generate Executive Projection' }}
+      </button>
+      <button class="secondary-button" (click)="gotoHome()">
+        ← Back to Home
+      </button>
+    </div>
+
+    <app-loader *ngIf="loading"></app-loader>
+
+  </div>
+
+  <!-- ================= RESULT DASHBOARD ================= -->
+  <div *ngIf="result && !loading" class="result-card fade-in">
+
+    <!-- Result Header -->
+    <div class="result-header-top">
+      <div class="ai-badge">
+        <span>✦</span> Executive Trajectory Intelligence
+      </div>
+      <h2 class="result-title">Your Long-Term Health Projection</h2>
+    </div>
+
+    <!-- Health Index Row -->
+    <div class="stability-section">
+
+      <div class="stability-ring" [style.borderColor]="getStabilityColor(result.healthStabilityIndex)">
+        <div class="ring-value">{{ result.healthStabilityIndex }}</div>
+        <span class="ring-label">Health Stability Index</span>
+      </div>
+
+      <div class="index-divider"></div>
+
+      <div class="longevity-score">
+        <span class="longevity-label">Longevity Alignment Score</span>
+        <div class="longevity-value">{{ result.longevityAlignmentScore }}</div>
+        <span class="longevity-sub">Based on combined engine analysis</span>
+      </div>
+
+    </div>
+
+    <!-- Current Health State -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <span class="insight-icon">🧬</span>
+        <h3>Current Health State</h3>
+      </div>
+      <p>{{ result.currentHealthState }}</p>
+    </div>
+
+    <!-- System Risk Flags -->
+    <div class="flags-section">
+      <h3 class="section-heading"><span>🚩</span> System Risk Flags</h3>
+      <div class="flag-grid">
+        <div class="flag-chip" *ngFor="let flag of result.systemFlags">
+          <span class="flag-dot"></span>
+          {{ flag }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Projections + Strategy Grid -->
+    <div class="projections-grid">
+
+      <div class="plan-section">
+        <h3 class="section-heading"><span>📅</span> 6 Month Projection</h3>
+        <p class="projection-trend">{{ result.sixMonthProjection?.riskTrend }}</p>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let change of result.sixMonthProjection?.expectedChanges">
+            <span class="bullet-dot"></span>
+            {{ change }}
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-section">
+        <h3 class="section-heading"><span>🔭</span> 5 Year Health Projection</h3>
+        <p class="projection-trend">{{ result.fiveYearProjection?.longTermRisk }}</p>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let risk of result.fiveYearProjection?.riskFactors">
+            <span class="bullet-dot"></span>
+            {{ risk }}
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-section">
+        <h3 class="section-heading"><span>🎯</span> Strategic Course Correction</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let strategy of result.optimizationStrategy">
+            <span class="bullet-dot"></span>
+            {{ strategy }}
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-section">
+        <h3 class="section-heading"><span>🚀</span> Behavior Priorities</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let priority of result.behaviorPriority">
+            <span class="bullet-dot"></span>
+            {{ priority }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <span class="disclaimer-icon">⚕️</span>
+      {{ result.disclaimer }}
+    </div>
+
+    <!-- Actions -->
+    <div class="result-actions">
+      <button class="reset-button" (click)="resetAnalysis()">
+        <span>↺</span> Reset Analysis
+      </button>
+    </div>
+
+  </div>
+
+</div>

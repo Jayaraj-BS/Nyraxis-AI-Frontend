@@ -18,5 +18,23 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/report/report.component')
         .then(m => m.ReportComponent)
+  },
+  {
+    path: 'metabolic',
+    loadComponent: () =>
+      import('./components/metabolic/metabolic.component')
+        .then(m => m.MetabolicComponent)
+  },
+  {
+    path: 'trajectory',
+    loadComponent: () =>
+      import('./components/trajectory/trajectory.component')
+        .then(m => m.TrajectoryComponent)
+  },
+  {
+    path: 'executive',
+    loadComponent: () =>
+      import('./components/executive/executive.component')
+        .then(m => m.ExecutiveComponent)
   }
 ];

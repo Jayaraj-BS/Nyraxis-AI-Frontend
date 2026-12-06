@@ -1,0 +1,236 @@
+<div class="metabolic-wrapper">
+
+  <!-- ================= FORM SECTION ================= -->
+  <div class="metabolic-form-card">
+
+    <div class="form-header">
+      <div class="form-header-icon">⚡</div>
+      <div>
+        <div class="form-eyebrow">Tier 1 · Independent Engine</div>
+        <h2>Metabolic & Body Intelligence Engine</h2>
+        <p class="form-subtitle">Enter your body metrics and goals. Our engine calculates BMI, BMR, TDEE and Target Calories using clinical formulas — then AI interprets them into a personalised metabolic strategy.</p>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-grid">
+
+      <div class="input-group">
+        <label>Age</label>
+        <input type="number" placeholder="e.g. 28" [(ngModel)]="form.age">
+      </div>
+
+      <div class="input-group">
+        <label>Gender</label>
+        <select [(ngModel)]="form.gender" class="glass-select">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Height (cm)</label>
+        <input type="number" placeholder="e.g. 175" [(ngModel)]="form.height">
+      </div>
+
+      <div class="input-group">
+        <label>Weight (kg)</label>
+        <input type="number" placeholder="e.g. 72" [(ngModel)]="form.weight">
+      </div>
+
+      <div class="input-group">
+        <label>Activity Level</label>
+        <select [(ngModel)]="form.activityLevel" class="glass-select">
+          <option value="low">Low Activity</option>
+          <option value="moderate">Moderate Activity</option>
+          <option value="high">High Activity</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Body Goal</label>
+        <select [(ngModel)]="form.goal" class="glass-select">
+          <option value="fat-loss">Fat Loss</option>
+          <option value="muscle-gain">Muscle Gain</option>
+          <option value="recomposition">Recomposition</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="button-row">
+      <button class="ai-button" (click)="analyze()" [disabled]="loading">
+        <span class="btn-icon">{{ loading ? '⏳' : '⚡' }}</span>
+        {{ loading ? 'Analyzing...' : 'Analyze Body Intelligence' }}
+      </button>
+      <button class="secondary-button" (click)="gotoHome()">
+        ← Back to Home
+      </button>
+    </div>
+
+    <app-loader *ngIf="loading"></app-loader>
+
+  </div>
+
+  <!-- ================= RESULT SECTION ================= -->
+  <div *ngIf="result && !loading" class="result-card fade-in">
+
+    <!-- Result Header -->
+    <div class="result-header">
+      <div class="ai-badge">
+        <span>✦</span> Metabolic Intelligence Profile
+      </div>
+      <h2 class="result-title">Your Metabolic Analysis Report</h2>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <div class="kpi-icon">⚖️</div>
+        <h4>BMI</h4>
+        <div class="kpi-value">{{ result.bmi }}</div>
+        <span class="kpi-label">{{ result.bmiCategory }}</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">🔥</div>
+        <h4>BMR</h4>
+        <div class="kpi-value">{{ result.bmr }}</div>
+        <span class="kpi-label">Basal Metabolic Rate</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">⚡</div>
+        <h4>TDEE</h4>
+        <div class="kpi-value">{{ result.tdee }}</div>
+        <span class="kpi-label">Total Daily Energy</span>
+      </div>
+
+      <div class="kpi-card kpi-highlight">
+        <div class="kpi-icon">🎯</div>
+        <h4>Target Calories</h4>
+        <div class="kpi-value highlight">{{ result.targetCalories }}</div>
+        <span class="kpi-label">Daily Intake Goal</span>
+      </div>
+
+    </div>
+
+    <!-- Metabolic Profile -->
+    <div class="strategy-card">
+      <div class="strategy-header">
+        <span class="strategy-icon">🧬</span>
+        <h3>Metabolic Profile</h3>
+      </div>
+      <p>{{ result.metabolicProfile }}</p>
+    </div>
+
+    <!-- Plan Sections -->
+    <div class="sections-grid">
+
+      <div class="plan-section">
+        <h3><span class="section-icon">💡</span> Body Insights</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let insight of result.bodyInsights">
+            <span class="bullet-dot"></span>
+            {{ insight }}
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-section">
+        <h3><span class="section-icon">🏋️</span> Fitness Strategy</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let f of result.fitnessStrategy">
+            <span class="bullet-dot"></span>
+            {{ f }}
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-section">
+        <h3><span class="section-icon">🥗</span> Nutrition Strategy</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let n of result.nutritionStrategy">
+            <span class="bullet-dot"></span>
+            {{ n }}
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-section">
+        <h3><span class="section-icon">🔄</span> Recovery Intelligence</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let r of result.recoveryGuidelines">
+            <span class="bullet-dot"></span>
+            {{ r }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Fat Loss Guidance -->
+      <div class="plan-section full-width-section"
+        *ngIf="form.goal === 'fat-loss' && result.fatLossGuidance?.length">
+        <h3><span class="section-icon">🔥</span> Fat Loss Guidance</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let f of result.fatLossGuidance">
+            <span class="bullet-dot"></span>
+            {{ f }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Muscle Gain Guidance -->
+      <div class="plan-section full-width-section"
+        *ngIf="form.goal === 'muscle-gain' && result.muscleBuildingGuidance?.length">
+        <h3><span class="section-icon">💪</span> Muscle Building Guidance</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let m of result.muscleBuildingGuidance">
+            <span class="bullet-dot"></span>
+            {{ m }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Recomposition -->
+      <div class="plan-section"
+        *ngIf="form.goal === 'recomposition' && result.fatLossGuidance?.length">
+        <h3><span class="section-icon">🔥</span> Fat Loss Strategy</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let f of result.fatLossGuidance">
+            <span class="bullet-dot"></span>
+            {{ f }}
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-section"
+        *ngIf="form.goal === 'recomposition' && result.muscleBuildingGuidance?.length">
+        <h3><span class="section-icon">💪</span> Muscle Building Strategy</h3>
+        <div class="plan-list">
+          <div class="plan-card" *ngFor="let m of result.muscleBuildingGuidance">
+            <span class="bullet-dot"></span>
+            {{ m }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <span class="disclaimer-icon">⚕️</span>
+      {{ result.disclaimer }}
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="result-actions">
+      <button class="reset-button" (click)="resetAnalysis()">
+        <span>↺</span> Reset Analysis
+      </button>
+    </div>
+
+  </div>
+
+</div>

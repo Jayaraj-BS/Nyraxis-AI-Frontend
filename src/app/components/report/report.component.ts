@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { LoaderComponent } from '../../helpers/loader/loader.component';
 import { environment } from '../../environments/environment';
 import jsPDF from 'jspdf';
+import { HealthStateService } from '../../services/health-state.service';
 
 @Component({
   selector: 'app-report',
@@ -17,13 +18,22 @@ import jsPDF from 'jspdf';
 export class ReportComponent {
 
   constructor(private http: HttpClient,
-    private router: Router) { }
+    private router: Router,
+    private healthStateService: HealthStateService) { }
 
-    private baseUrl = environment.apiUrl;
+  private baseUrl = environment.apiUrl;
 
   reportText = '';
   loading = false;
   result: any = null;
+
+  ngOnInit() {
+    const saved = this.healthStateService.getReport();
+
+    if (saved) {
+      this.result = saved;
+    }
+  }
 
   simplifyReport() {
 
@@ -40,6 +50,7 @@ export class ReportComponent {
     }).subscribe({
       next: (res) => {
         this.result = res;
+        this.healthStateService.setReport(this.result);
         this.loading = false;
       },
       error: (err) => {
@@ -151,15 +162,41 @@ export class ReportComponent {
 
     y += 15;
 
+        // Preventive Health Insights
+    doc.addPage();
+    y = 20;
+
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Preventive Health Insights', 10, y);
+    y += 10;
+
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+
+    this.result.preventiveInsights.forEach((q: string) => {
+      doc.text(`• ${q}`, 15, y);
+      y += 8;
+    });
+
+    y += 15;
+
     // Disclaimer
     doc.setFontSize(10);
     doc.setFont('helvetica', 'italic');
     doc.text(this.result.disclaimer, 10, y, { maxWidth: pageWidth - 20 });
 
-    doc.save('HealthLens_Medical_Report.pdf');
+    doc.save('Vitorbis_AI_Medical_Report.pdf');
   }
 
   gotoHome() {
     this.router.navigate(['/']);
+  }
+
+  resetAnalysis() {
+    localStorage.removeItem('report_result');
+    this.result = null;
+    this.reportText = '';
+    this.healthStateService.setReport(null);
   }
 }

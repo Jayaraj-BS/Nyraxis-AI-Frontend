@@ -6,6 +6,7 @@ import { LoaderComponent } from '../../helpers/loader/loader.component';
 import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 import jsPDF from 'jspdf';
+import { HealthStateService } from '../../services/health-state.service';
 
 @Component({
   selector: 'app-lifestyle',
@@ -16,9 +17,8 @@ import jsPDF from 'jspdf';
 })
 export class LifestyleComponent {
 
-  constructor(private http: HttpClient, private router: Router) { }
+  constructor(private http: HttpClient, private router: Router, private healthStateService: HealthStateService) { }
 
-  // Backend URL (change when deployed)
   private baseUrl = environment.apiUrl;
 
   loading = false;
@@ -35,6 +35,42 @@ export class LifestyleComponent {
 
   result: any = null;
 
+  animatedRisk = 0;
+  animatedProjected = 0;
+  animatedOptimized = 0;
+
+  ngOnInit() {
+    const saved = this.healthStateService.getLifestyle();
+
+    if (saved) {
+      this.result = saved;
+      this.animatedRisk = saved.riskScore;
+    }
+  }
+
+  startCounterAnimation() {
+
+    const animate = (target: number, setter: (val: number) => void) => {
+      let current = 0;
+      const step = Math.ceil(target / 30);
+
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(interval);
+        }
+        setter(current);
+      }, 20);
+    };
+
+    animate(this.result.riskScore, v => this.animatedRisk = v);
+    animate(this.result.sixMonthProjection.projectedRiskScore,
+      v => this.animatedProjected = v);
+    animate(this.result.habitImpactSimulation.optimizedRiskScore,
+      v => this.animatedOptimized = v);
+  }
+
   analyze() {
 
     if (!this.isValid()) {
@@ -48,19 +84,18 @@ export class LifestyleComponent {
     this.http.post<any>(`${this.baseUrl}/health/lifestyle-risk`, this.form)
       .subscribe({
         next: (res) => {
-          console.log(res, this.loading, "FIRST");
 
-          // Map risk color for UI
           const riskColor = this.getRiskColor(res.riskLevel);
 
           this.result = {
             ...res,
             riskColor
           };
+          this.healthStateService.setLifestyle(this.result);
+
+          setTimeout(() => this.startCounterAnimation(), 200);
 
           this.loading = false;
-          console.log(res, this.loading, "SECOND");
-
         },
         error: (err) => {
           console.error(err);
@@ -70,23 +105,53 @@ export class LifestyleComponent {
       });
   }
 
-  private getRiskColor(level: string): string {
+  // -------------------------
+  // Risk Helpers
+  // -------------------------
 
+  getRiskColor(level: string): string {
     if (!level) return 'orange';
-
     const normalized = level.toLowerCase();
-
     if (normalized.includes('high')) return 'red';
     if (normalized.includes('moderate')) return 'orange';
     if (normalized.includes('low')) return 'green';
-
     return 'orange';
   }
 
+  getRiskWidth(score: number): string {
+    return score + '%';
+  }
+
+  getRiskBarColor(score: number): string {
+    if (score >= 70) return '#ff4b2b';
+    if (score >= 40) return '#ffb347';
+    return '#00f5a0';
+  }
+
+  getTrajectoryPoints(): string {
+    if (!this.result) return '';
+
+    const current = this.result.riskScore;
+    const projected = this.result.sixMonthProjection.projectedRiskScore;
+    const optimized = this.result.habitImpactSimulation.optimizedRiskScore;
+
+    const mapY = (risk: number) => 200 - (risk * 2);
+
+    return `
+      0,${mapY(current)}
+      150,${mapY(projected)}
+      300,${mapY(optimized)}
+    `;
+  }
+
+  getDeltaImpact(): number {
+    if (!this.result) return 0;
+    return this.result.sixMonthProjection.projectedRiskScore -
+      this.result.habitImpactSimulation.optimizedRiskScore;
+  }
+
   private isValid(): boolean {
-
     const values = Object.values(this.form);
-
     return values.every(v => v !== null && v !== undefined && v !== '');
   }
 
@@ -94,104 +159,82 @@ export class LifestyleComponent {
     this.router.navigate(['/']);
   }
 
+  resetAnalysis () {
+    localStorage.removeItem('lifestyle_result');
+    this.result = null;
+    this.form = {
+      age: null,
+      sleep: null,
+      steps: null,
+      water: null,
+      junk: null,
+      stress: null,
+      exercise: null
+    };
+    this.healthStateService.setLifestyle(null);
+  }
+
+  // -------------------------
+  // PDF EXPORT
+  // -------------------------
+
   exportLifestylePDF() {
 
     const doc = new jsPDF();
     let y = 20;
-
     const pageWidth = doc.internal.pageSize.getWidth();
 
-    // Add Logo
-    const img = new Image();
-    img.src = '/mainIcon.png';
-
-    doc.addImage(img, 'PNG', pageWidth / 2 - 20, 10, 40, 20);
-    y = 40;
-
-    // Title
     doc.setFontSize(18);
     doc.setFont('helvetica', 'bold');
-    doc.text('Lifestyle Risk Analysis Report', pageWidth / 2, y, { align: 'center' });
-
-    y += 10;
-
-    doc.setFontSize(10);
-    doc.setFont('helvetica', 'normal');
-    doc.text(`Generated on: ${new Date().toLocaleString()}`, pageWidth / 2, y, { align: 'center' });
+    doc.text('Lifestyle Risk Intelligence Report', pageWidth / 2, y, { align: 'center' });
 
     y += 15;
 
-    // Divider
-    doc.line(10, y, pageWidth - 10, y);
-    y += 10;
-
-    // Risk Summary
-    doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Risk Summary', 10, y);
-    y += 10;
-
     doc.setFontSize(12);
-    doc.setFont('helvetica', 'normal');
-    doc.text(`Risk Score: ${this.result.riskScore}`, 10, y);
-    y += 8;
+    doc.text(`Risk Score: ${this.result.riskScore}`, 10, y); y += 8;
+    doc.text(`Risk Level: ${this.result.riskLevel}`, 10, y); y += 8;
+    doc.text(`Projected Risk (6M): ${this.result.sixMonthProjection.projectedRiskScore}`, 10, y); y += 8;
+    doc.text(`Optimized Risk: ${this.result.habitImpactSimulation.optimizedRiskScore}`, 10, y); y += 12;
 
-    doc.text(`Risk Level: ${this.result.riskLevel}`, 10, y);
-    y += 12;
-
-    // Key Risks
-    doc.setFontSize(14);
     doc.setFont('helvetica', 'bold');
-    doc.text('Key Risks', 10, y);
-    y += 8;
-
-    doc.setFontSize(12);
+    doc.text('Key Risks', 10, y); y += 8;
     doc.setFont('helvetica', 'normal');
-
-    this.result.keyRisks.forEach((risk: string) => {
-      doc.text(`• ${risk}`, 15, y);
-      y += 8;
+    this.result.riskDrivers.forEach((risk: string) => {
+      doc.text(`• ${risk}`, 15, y); y += 8;
     });
 
-    y += 5;
-
-    // Recommendations
-    doc.setFontSize(14);
     doc.setFont('helvetica', 'bold');
-    doc.text('Recommendations', 10, y);
-    y += 8;
-
-    doc.setFontSize(12);
+    doc.text('Health Implications', 10, y); y += 8;
     doc.setFont('helvetica', 'normal');
+    this.result.healthImplications.forEach((risk: string) => {
+      doc.text(`• ${risk}`, 15, y); y += 8;
+    });
 
-    this.result.suggestions.forEach((s: string) => {
-      doc.text(`• ${s}`, 15, y);
-      y += 8;
+    doc.setFont('helvetica', 'bold');
+    doc.text('Recommended Actions', 10, y); y += 8;
+    doc.setFont('helvetica', 'normal');
+    this.result.recommendedActions.forEach((risk: string) => {
+      doc.text(`• ${risk}`, 15, y); y += 8;
+    });
+
+    doc.setFont('helvetica', 'bold');
+    doc.text('Preventive Strategy', 10, y); y += 8;
+    doc.setFont('helvetica', 'normal');
+    this.result.preventiveStrategy.forEach((risk: string) => {
+      doc.text(`• ${risk}`, 15, y); y += 8;
+    });
+
+    doc.setFont('helvetica', 'bold');
+    doc.text('Behavior Optimization', 10, y); y += 8;
+    doc.setFont('helvetica', 'normal');
+    this.result.behaviorOptimization.forEach((risk: string) => {
+      doc.text(`• ${risk}`, 15, y); y += 8;
     });
 
     y += 10;
-
-     // Preventive Measures
-    doc.setFontSize(14);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Preventive Measures', 10, y);
-    y += 8;
-
-    doc.setFontSize(12);
-    doc.setFont('helvetica', 'normal');
-
-    this.result.preventiveAdvice.forEach((s: string) => {
-      doc.text(`• ${s}`, 15, y);
-      y += 8;
-    });
-
-    y += 10;
-
-    // Disclaimer
-    doc.setFontSize(10);
     doc.setFont('helvetica', 'italic');
     doc.text(this.result.disclaimer, 10, y, { maxWidth: pageWidth - 20 });
 
-    doc.save('HealthLens_Lifestyle_Report.pdf');
+    doc.save('Vitorbis_AI_Lifestyle_Report.pdf');
   }
 }

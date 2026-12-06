@@ -1,0 +1,146 @@
+<div class="executive-wrapper">
+
+  <!-- ================= EXPLAIN CARD ================= -->
+  <div class="executive-form-card">
+
+    <div class="form-header">
+      <div class="form-header-icon">🏥</div>
+      <div>
+        <div class="form-eyebrow">Tier 3 · Master Intelligence · All Engines Required</div>
+        <h2>Executive Health Intelligence Dashboard</h2>
+        <p class="form-subtitle">
+          The pinnacle of the Vitorbis pipeline. This dashboard aggregates every insight from
+          all four engines and synthesises them into a single, unified AI Health Intelligence
+          Score — your complete executive-level health picture.
+        </p>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <!-- What this aggregates -->
+    <div class="how-grid">
+      <div class="how-item">
+        <span class="how-check">✔</span>
+        <span>Behavioral risk analysis</span>
+      </div>
+      <div class="how-item">
+        <span class="how-check">✔</span>
+        <span>Metabolic performance indicators</span>
+      </div>
+      <div class="how-item">
+        <span class="how-check">✔</span>
+        <span>Clinical stability insights</span>
+      </div>
+      <div class="how-item">
+        <span class="how-check">✔</span>
+        <span>Long-term trajectory modelling</span>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="button-row">
+      <button class="ai-button" (click)="generateExecutiveDashboard()" [disabled]="loading || !isReady">
+        <span>{{ loading ? '⏳' : '🏥' }}</span>
+        {{ loading ? 'Generating Dashboard...' : 'Generate Executive Intelligence' }}
+      </button>
+      <button class="secondary-button" (click)="gotoHome()">
+        ← Back to Home
+      </button>
+    </div>
+
+  </div>
+
+  <app-loader *ngIf="loading"></app-loader>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div *ngIf="result" class="dashboard fade-in">
+
+    <!-- ===== UNIFIED SCORE HERO ===== -->
+    <div class="score-hero">
+
+      <div class="score-hero-bg"></div>
+
+      <div class="score-hero-content">
+        <div class="ai-badge">
+          <span>✦</span> Unified Health Intelligence Score
+        </div>
+
+        <div class="score-ring-wrapper">
+          <div class="score-outer-ring">
+            <div class="score-inner-ring">
+              <div class="score-number">{{ result.unifiedHealthScore }}</div>
+              <div class="score-unit">/ 100</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="classification-badge">
+          {{ result.classification }}
+        </div>
+
+        <p class="score-description">
+          This score is computed by synthesising behavioral, metabolic, clinical and
+          trajectory intelligence across all four Vitorbis engines.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ===== LAYER SCORES ===== -->
+    <div class="layers-section">
+      <h3 class="section-heading"><span>📊</span> Intelligence Layer Scores</h3>
+
+      <div class="layers">
+
+        <div class="layer-card behavioral">
+          <div class="layer-icon">🧠</div>
+          <div class="layer-info">
+            <h4>Behavioral Stability</h4>
+            <span class="layer-sub">Lifestyle risk engine output</span>
+          </div>
+          <div class="layer-score">{{ result.layers.behavioralRiskScore }}</div>
+        </div>
+
+        <div class="layer-card metabolic">
+          <div class="layer-icon">⚡</div>
+          <div class="layer-info">
+            <h4>Metabolic Efficiency</h4>
+            <span class="layer-sub">Metabolic engine output</span>
+          </div>
+          <div class="layer-score">{{ result.layers.metabolicEfficiencyScore }}</div>
+        </div>
+
+        <div class="layer-card clinical">
+          <div class="layer-icon">🧾</div>
+          <div class="layer-info">
+            <h4>Clinical Stability</h4>
+            <span class="layer-sub">Lab report engine output</span>
+          </div>
+          <div class="layer-score">{{ result.layers.clinicalStabilityScore }}</div>
+        </div>
+
+        <div class="layer-card trajectory">
+          <div class="layer-icon">📈</div>
+          <div class="layer-info">
+            <h4>Health Stability Index</h4>
+            <span class="layer-sub">Trajectory engine output</span>
+          </div>
+          <div class="layer-score">{{ result.layers.stabilityIndex }}</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== RADAR CHART ===== -->
+    <div class="radar-section">
+      <h3 class="section-heading"><span>🎯</span> Health Intelligence Radar</h3>
+      <div class="radar-wrapper">
+        <canvas id="healthRadar"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+</div>
