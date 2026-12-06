@@ -186,7 +186,7 @@ export class ReportComponent {
     doc.setFont('helvetica', 'italic');
     doc.text(this.result.disclaimer, 10, y, { maxWidth: pageWidth - 20 });
 
-    doc.save('Vitorbis_AI_Medical_Report.pdf');
+    doc.save('Nyraxis_AI_Medical_Report.pdf');
   }
 
   gotoHome() {

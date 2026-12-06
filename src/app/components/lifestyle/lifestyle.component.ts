@@ -235,6 +235,6 @@ export class LifestyleComponent {
     doc.setFont('helvetica', 'italic');
     doc.text(this.result.disclaimer, 10, y, { maxWidth: pageWidth - 20 });
 
-    doc.save('Vitorbis_AI_Lifestyle_Report.pdf');
+    doc.save('Nyraxis_AI_Lifestyle_Report.pdf');
   }
 }
